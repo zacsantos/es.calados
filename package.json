@@ -1,0 +1,19 @@
+{
+  "name": "escalados",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev --workspace @escalados/web",
+    "dev:api": "npm run dev --workspace @escalados/api",
+    "prebuild:site": "npm install --include=dev",
+    "build:site": "npm run build --workspace @escalados/domain && npm run build --workspace @escalados/web",
+    "build": "npm run build:site",
+    "build:all": "npm run build:site && npm run build --workspace @escalados/api",
+    "start": "serve -s dist -l tcp://0.0.0.0:8080",
+    "typecheck": "npm run build --workspace @escalados/domain && npm run typecheck --workspace @escalados/web && npm run typecheck --workspace @escalados/api"
+  },
+  "dependencies": {
+    "serve": "^14.2.8"
+  }
+}
